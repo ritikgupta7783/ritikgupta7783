@@ -1,10 +1,13 @@
  <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,35:1d4ed8,75:0891b2,100:06b6d4&height=230&section=header&text=Ritik%20Kumar%20Gupta&fontSize=45&fontColor=ffffff&fontAlignY=37&desc=SOFTWARE%20ENGINEER%20%7C%20AI%20BUILDER%20%7C%20PROBLEM%20SOLVER&descAlignY=59&descSize=13&animation=fadeIn" width="100%" alt="Ritik Kumar Gupta animated banner"/>
+ <div align="center">
 
-<a href="https://readme-typing-svg.demolab.com">
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=850&lines=Full+Stack+Developer+%F0%9F%92%BB;AI+%26+Generative+AI+Enthusiast+%F0%9F%A4%96;Backend+%26+Distributed+Systems+Explorer+⚙️;Data+Structures+%26+Algorithms+Practitioner+%F0%9F%A7%A0;Building+Ideas+Into+Real+Products+%F0%9F%9A%80" alt="Animated developer introduction"/>
+<a href="https://github.com/ritikgupta7783">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=750&height=60&lines=Full+Stack+Developer;AI+%26+Machine+Learning+Enthusiast;Backend+%26+System+Design+Explorer;Building+Ideas+Into+Software" alt="Typing SVG" />
 </a>
+
+</div>
 
 ### B.Tech Computer Science & Engineering | NIT Silchar
 
