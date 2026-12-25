@@ -1,206 +1,228 @@
-<h1 align="center">Hi 👋, I'm Ritik Gupta</h1>
+ <div align="center">
 
-<h3 align="center">
-Computer Science Engineering Student • AI & Backend Developer • Lifelong Learner
-</h3>
+# 👋 Hey, I'm Ritik Gupta
 
-<p align="center">
-Building intelligent applications with Python, Machine Learning, and Modern Backend Technologies.
+### Software Engineer in the Making | AI & Backend Developer | CSE @ NIT Silchar
+
+**I build intelligent applications, explore emerging technologies, and turn ideas into working software.**
+
+[![GitHub](https://img.shields.io/badge/GitHub-ritikgupta7783-181717?style=for-the-badge&logo=github)](https://github.com/ritikgupta7783)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ritikkrguptaa/)
+[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ritikkrgupta3829@gmail.com)
+
+![Profile Views](https://komarev.com/ghpvc/?username=ritikgupta7783&style=flat-square&color=0e75b6)
+
+</div>
+
+---
+
+## 🧑‍💻 About Me
+
+I'm a Computer Science and Engineering student at **National Institute of Technology, Silchar**, passionate about building software that solves meaningful problems.
+
+My interests lie at the intersection of **Artificial Intelligence, Backend Engineering, and Distributed Systems**.
+
+I enjoy understanding how things work under the hood — from designing APIs and building event-driven systems to experimenting with AI-powered applications.
+
+- 🎓 B.Tech in Computer Science & Engineering — NIT Silchar
+- 💻 Interested in Software Engineering, AI and Backend Development
+- 🧠 Solving Data Structures & Algorithms problems
+- ⚙️ Exploring scalable architectures and distributed systems
+- 🚀 Building projects that combine practical engineering with experimentation
+- 📚 Continuous learner with a builder's mindset
+
+**My engineering philosophy:** Understand deeply. Build practically. Improve continuously.
+
+---
+
+## 🛠️ Technical Arsenal
+
+### Programming Languages
+
+<p>
+<img src="https://skillicons.dev/icons?i=python,cpp,js,java" />
 </p>
 
----
+### Frontend Development
 
-# 👨‍💻 About Me
+<p>
+<img src="https://skillicons.dev/icons?i=html,css,react,tailwind,vite" />
+</p>
 
-🎓 Computer Science Engineering Student at **NIT Silchar**
+### Backend & APIs
 
-💡 Passionate about solving real-world problems using **Artificial Intelligence**, **Machine Learning**, and **Backend Development**.
+<p>
+<img src="https://skillicons.dev/icons?i=nodejs,express,flask" />
+</p>
 
-🚀 Currently exploring
+### Databases & Messaging
 
-- Artificial Intelligence
-- Machine Learning
-- Backend Development
-- Distributed Systems
+<p>
+<img src="https://skillicons.dev/icons?i=mongodb,mysql,sqlite,kafka" />
+</p>
+
+### DevOps & Developer Tools
+
+<p>
+<img src="https://skillicons.dev/icons?i=docker,git,github,vscode,linux" />
+</p>
+
+### AI & Machine Learning
+
 - Large Language Models (LLMs)
-- System Design
-
-🎯 Goal
-
-To become a Software Engineer building scalable AI-powered products.
-
----
-
-# 🚀 Tech Stack
-
-### Languages
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+- Generative AI and Prompt Engineering
+- Natural Language Processing
+- Machine Learning fundamentals
+- Gemini API integration
+- AI-powered application development
 
 ---
 
-### Backend
+## 🚀 Featured Projects
 
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask)
+### 🤖 ATS Genius — AI Resume Analyzer
 
-![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+An AI-powered resume analysis platform designed to help candidates understand and improve their resumes.
 
-![Express](https://img.shields.io/badge/Express-black?style=for-the-badge&logo=express)
+**Highlights**
+- Resume upload and analysis workflow
+- AI-powered feedback and recommendations
+- Resume evaluation and improvement suggestions
 
----
-
-### Frontend
-
-![HTML5](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-
-![CSS3](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+**Stack:** React · Node.js · Express · MongoDB · Gemini API
 
 ---
 
-### Database
+### 👁️ ASCII Eye — Interactive Generative Art
 
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+An experimental creative coding project that transforms photographs into animated ASCII portraits.
 
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+**Highlights**
+- Real-time animated ASCII rendering
+- Interactive eye tracking and blinking
+- Photo upload and replacement
+- Neon, Matrix, Cyberpunk and glitch effects
+- Particle explosion and reconstruction
+- Perspective-based 3D rotation
+- Webcam and microphone experiments
+- PNG and WebM export
 
----
+**Stack:** HTML · CSS · JavaScript · Canvas API
 
-### Tools
-
-Git • GitHub • Docker • Kafka • VS Code
-
----
-
-# 🌟 Featured Projects
-
-### 🤖 ATS Resume Analyzer
-
-AI-powered resume analyzer that evaluates resumes using LLMs and provides intelligent feedback.
-
-**Tech Stack**
-
-- React
-- Node.js
-- Express
-- MongoDB
-- Gemini API
-
----
-
-### 🧠 NeuroBreath
-
-A project focused on improving breathing awareness and mental wellness through technology.
-
----
-
-### 🌍 Climate Intelligence Platform
-
-Machine Learning project for climate and vegetation intelligence.
-
----
-
-### 📝 Flask Todo App
-
-A beginner-friendly CRUD application built while learning Flask fundamentals.
-
-**Learned**
-
-- Routing
-- GET & POST
-- HTML Forms
-- Jinja Templates
-- CRUD Basics
-- Responsive Design
+🔗 [Explore ASCII Eye](https://github.com/ritikgupta7783/ascii-eye)
 
 ---
 
 ### 📦 Kafka Order Tracker
 
-Backend project to understand event-driven architecture using Kafka and Docker.
+A backend engineering project exploring event-driven architecture and asynchronous communication.
+
+**Highlights**
+- Event-driven order processing
+- Apache Kafka integration
+- Docker-based development environment
+- Distributed service communication
+
+**Stack:** Node.js · Apache Kafka · Docker
 
 ---
 
-# 📚 Currently Learning
+### 🧠 NeuroBreath
 
-- Flask
-- FastAPI
-- Docker
-- Kafka
-- Machine Learning
-- Large Language Models
-- PostgreSQL
-- System Design
+A technology-driven project exploring breathing awareness and digital wellness.
+
+**Focus:** Interactive experiences · Web Development · User Experience
+
+🔗 [Explore NeuroBreath](https://github.com/ritikgupta7783)
 
 ---
 
-# 📈 GitHub Stats
+### 🌍 Climate Intelligence Platform
+
+A machine learning exploration focused on climate and vegetation intelligence.
+
+**Focus:** Data Analysis · Machine Learning · Environmental Applications
+
+---
+
+### 📝 Flask Todo Application
+
+A CRUD application developed to strengthen backend fundamentals.
+
+**Concepts explored**
+- Flask routing and request handling
+- GET and POST methods
+- Jinja templating
+- HTML forms
+- CRUD operations
+
+---
+
+## 🧠 Engineering Interests
+
+| Domain | Areas I'm Exploring |
+|---|---|
+| Artificial Intelligence | LLMs, Generative AI, NLP |
+| Backend Engineering | REST APIs, Authentication, Microservices |
+| Distributed Systems | Kafka, Event-Driven Architecture |
+| Databases | MongoDB, SQL, Data Modeling |
+| System Design | Scalability, Caching, Reliability |
+| Software Engineering | DSA, OOP, Design Patterns |
+
+---
+
+## 📊 GitHub Analytics
+
+<div align="center">
+
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=ritikgupta7783&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" />
+
+<img width="49%" src="https://streak-stats.demolab.com?user=ritikgupta7783&theme=tokyonight&hide_border=true" />
+
+<img width="55%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ritikgupta7783&layout=compact&theme=tokyonight&hide_border=true" />
+
+</div>
+
+---
+
+## 🏆 My Developer Journey
+
+- Building projects across AI, backend and creative coding.
+- Practicing Data Structures and Algorithms consistently.
+- Exploring system design and distributed computing.
+- Learning to build, test, debug and deploy complete applications.
+- Working towards becoming a well-rounded software engineer.
+
+---
+
+## 🎯 2026–2027 Focus
+
+- [ ] Build production-ready AI applications
+- [ ] Strengthen backend and system design skills
+- [ ] Deepen understanding of distributed systems
+- [ ] Explore LLM application architectures
+- [ ] Contribute to open-source projects
+- [ ] Improve problem-solving and coding consistency
+- [ ] Build and deploy impactful software products
+
+---
+
+## 🤝 Let's Connect
+
+I'm always interested in discussing software engineering, AI, backend architecture, interesting projects and opportunities to collaborate.
 
 <p align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=ritikgupta7783&show_icons=true&theme=github_dark" />
-
-<br>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=ritikgupta7783&theme=github-dark-blue" />
-
-<br>
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ritikgupta7783&layout=compact&theme=github_dark" />
-
+<a href="https://github.com/ritikgupta7783"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github"/></a>
+<a href="https://www.linkedin.com/in/ritikkrguptaa/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin"/></a>
+<a href="mailto:ritikgupta3829@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
 </p>
 
----
+<div align="center">
 
-# 🎯 2026 Goals
+### 💭 A principle I believe in
 
-- Build production-ready AI applications
-- Master Backend Development
-- Learn Distributed Systems
-- Contribute to Open Source
-- Crack Software Engineering & AI internships
-- Deploy scalable ML applications
+*"Small improvements every day compound into extraordinary results."*
 
----
+**Thanks for visiting! Keep building. Keep learning. Keep creating.** 🚀
 
-# 💼 Areas of Interest
-
-- Artificial Intelligence
-- Machine Learning
-- Backend Engineering
-- Distributed Systems
-- Software Engineering
-- Cloud Computing
-
----
-
-# 📫 Connect With Me
-
-GitHub
-
-https://github.com/ritikgupta7783
-
-LinkedIn
-
-https://www.linkedin.com/in/ritikkrguptaa/
-
-
-Email
-
-ritikkrgupta3829@gmail.com
-
----
-
-# 💭 Philosophy
-
-> "Small improvements every day lead to extraordinary results."
-
----
-
-⭐ Thanks for visiting my profile!
-If you like my work, consider exploring my repositories and following my learning journey.
+</div>
