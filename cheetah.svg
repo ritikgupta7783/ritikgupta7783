@@ -1,421 +1,186 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="100%" role="img" aria-label="A detailed coder cheetah sprinting at full speed across a neon digital savanna">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" height="100%" role="img" aria-label="Dot and star cheetah running in place with scrolling background">
   <defs>
-    <!-- ===== SKY / ATMOSPHERE ===== -->
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#020617"/>
-      <stop offset="40%" stop-color="#041226"/>
-      <stop offset="75%" stop-color="#0a2540"/>
-      <stop offset="100%" stop-color="#0e3a5c"/>
-    </linearGradient>
-    <radialGradient id="horizonGlow" cx="50%" cy="100%" r="70%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-      <stop offset="60%" stop-color="#0891b2" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#071426"/>
-      <stop offset="100%" stop-color="#020617"/>
-    </linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
-    </linearGradient>
-    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
+    <!-- Starfield pattern (repeating) -->
+    <pattern id="stars" x="0" y="0" width="200" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="18" r="1.2" fill="#fff" opacity="0.9"/>
+      <circle cx="70" cy="8" r="0.8" fill="#fff" opacity="0.6"/>
+      <circle cx="120" cy="30" r="1" fill="#fff" opacity="0.8"/>
+      <circle cx="160" cy="14" r="0.7" fill="#fff" opacity="0.5"/>
+      <circle cx="40" cy="50" r="0.9" fill="#fff" opacity="0.7"/>
+      <circle cx="100" cy="62" r="1.1" fill="#fff" opacity="0.85"/>
+      <circle cx="150" cy="48" r="0.8" fill="#fff" opacity="0.6"/>
+      <circle cx="180" cy="70" r="1" fill="#fff" opacity="0.75"/>
+      <circle cx="10" cy="82" r="0.7" fill="#fff" opacity="0.5"/>
+      <circle cx="58" cy="95" r="1" fill="#fff" opacity="0.8"/>
+      <circle cx="128" cy="88" r="0.8" fill="#fff" opacity="0.6"/>
+      <circle cx="190" cy="100" r="0.9" fill="#fff" opacity="0.7"/>
+    </pattern>
 
-    <!-- ===== MOTION / FX GRADIENTS ===== -->
-    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.45"/>
-      <stop offset="85%" stop-color="#7dd3fc" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="1"/>
-    </linearGradient>
-    <linearGradient id="hudBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- ===== CHEETAH FUR (realistic amber) ===== -->
-    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fcd34d"/>
-      <stop offset="35%" stop-color="#fbbf24"/>
-      <stop offset="70%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#b45309"/>
-    </linearGradient>
-    <linearGradient id="furDark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d97706"/>
-      <stop offset="100%" stop-color="#7c2d12"/>
-    </linearGradient>
-    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef3c7"/>
-      <stop offset="100%" stop-color="#fde68a"/>
-    </linearGradient>
-
-    <!-- ===== GLOW / FILTERS ===== -->
-    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.2" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="blurMotion" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4"/>
-    </filter>
-    <filter id="tinyGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1"/>
-    </filter>
-
-    <!-- ===== SPOT PATTERN (reusable) ===== -->
-    <g id="spots">
-      <circle cx="36" cy="16" r="2.1"/><circle cx="54" cy="10" r="1.9"/><circle cx="72" cy="8" r="2.2"/>
-      <circle cx="90" cy="10" r="1.9"/><circle cx="108" cy="13" r="2.2"/><circle cx="126" cy="18" r="2"/>
-      <circle cx="144" cy="24" r="2.1"/><circle cx="162" cy="29" r="1.9"/>
-      <circle cx="44" cy="28" r="1.9"/><circle cx="64" cy="30" r="2.2"/><circle cx="84" cy="32" r="1.9"/>
-      <circle cx="104" cy="33" r="2.1"/><circle cx="124" cy="34" r="1.9"/><circle cx="144" cy="35" r="2"/>
-      <circle cx="164" cy="36" r="1.8"/><circle cx="182" cy="34" r="1.7"/>
+    <!-- Distant mountain silhouette (black + sparse star points) -->
+    <g id="farMountain">
+      <path d="M0 180 Q80 140 160 172 T320 166 T480 176 T640 168 T800 178 T960 164 L1000 164 L1000 220 L0 220 Z" fill="#0a0a0a"/>
+      <circle cx="40" cy="158" r="1" fill="#fff" opacity="0.4"/>
+      <circle cx="140" cy="150" r="0.7" fill="#fff" opacity="0.3"/>
+      <circle cx="260" cy="160" r="0.9" fill="#fff" opacity="0.35"/>
+      <circle cx="400" cy="154" r="0.8" fill="#fff" opacity="0.3"/>
+      <circle cx="540" cy="162" r="1" fill="#fff" opacity="0.4"/>
+      <circle cx="680" cy="156" r="0.7" fill="#fff" opacity="0.3"/>
+      <circle cx="820" cy="164" r="0.9" fill="#fff" opacity="0.35"/>
     </g>
 
-    <!-- ============================================================
-         DETAILED SPRINTING CHEETAH
-         Local coords: body horizontal, head facing right.
-         Limb pivot points are set via animation transforms below.
-         ============================================================ -->
-    <g id="cheetah-body">
-      <!-- TAIL (long, black tip, slightly curved up for balance) -->
+    <!-- Near mountain silhouette (darker, faster) -->
+    <g id="nearMountain">
+      <path d="M0 210 Q120 180 240 204 T480 198 T720 208 T960 196 L1000 196 L1000 240 L0 240 Z" fill="#050505"/>
+    </g>
+
+    <!-- Cheetah body: dots (spots) + star points (eyes) + lines (limbs) -->
+    <g id="cheetah">
+      <!-- Tail: thin line + terminal dot -->
+      <path d="M62 128 C44 122, 26 108, 14 90" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="14" cy="90" r="2.8" fill="#fff"/>
+
+      <!-- Torso: elongated outline made of dots -->
+      <ellipse cx="130" cy="118" rx="68" ry="26" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.85"/>
+      <!-- Torso interior spots (dots) -->
+      <g fill="#fff" opacity="0.9">
+        <circle cx="86" cy="108" r="2.2"/>
+        <circle cx="104" cy="100" r="1.9"/>
+        <circle cx="122" cy="98" r="2.4"/>
+        <circle cx="140" cy="100" r="2"/>
+        <circle cx="158" cy="104" r="2.3"/>
+        <circle cx="176" cy="110" r="1.9"/>
+        <circle cx="96" cy="122" r="2"/>
+        <circle cx="116" cy="128" r="2.3"/>
+        <circle cx="136" cy="130" r="2"/>
+        <circle cx="156" cy="126" r="2.2"/>
+        <circle cx="174" cy="120" r="1.8"/>
+        <circle cx="108" cy="114" r="1.6"/>
+        <circle cx="148" cy="116" r="1.7"/>
+      </g>
+
+      <!-- Head: circle outline + eye star point + tear line -->
+      <circle cx="204" cy="104" r="16" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.9"/>
+      <!-- Eye: bright star point -->
+      <circle cx="212" cy="100" r="2.6" fill="#fff"/>
+      <circle cx="212" cy="100" r="4.5" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.5"/>
+      <!-- Tear mark: short black line -->
+      <path d="M208 104 L204 114" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Nose dot -->
+      <circle cx="218" cy="108" r="1.8" fill="#fff"/>
+
+      <!-- Front leg A (near side) -->
       <g>
-        <path d="M6 46 C-18 40, -40 26, -54 4 C-58 -2, -60 -8, -58 -14"
-              stroke="url(#fur)" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <path d="M-58 -14 C-58 -18, -56 -22, -52 -24"
-              stroke="#0b1220" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M176 136 C174 152, 168 164, 160 174" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M160 174 C156 180, 150 182, 144 182" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
         <animateTransform attributeName="transform" type="rotate"
-          values="-4 6 46; 10 6 46; -4 6 46" dur="0.55s" repeatCount="indefinite"/>
+          values="32 176 136; -30 176 136; 32 176 136" dur="0.38s" repeatCount="indefinite"/>
       </g>
 
-      <!-- HIND QUARTER (powerful thigh mass) -->
-      <path d="M2 40 C14 22, 40 16, 68 20 C88 23, 100 32, 102 44
-               C103 56, 96 66, 82 68 C64 70, 40 68, 24 62 C12 58, 4 52, 2 40 Z"
-            fill="url(#fur)"/>
-
-      <!-- DEEP CHEST + TORSO (elongated, narrow waist) -->
-      <path d="M60 22 C92 16, 128 16, 162 22 C186 26, 204 34, 214 44
-               C222 52, 222 62, 214 68 C202 76, 176 78, 148 76
-               C118 74, 88 70, 66 64 C52 60, 46 52, 46 44
-               C46 34, 52 26, 60 22 Z"
-            fill="url(#fur)"/>
-
-      <!-- BELLY (white) -->
-      <path d="M68 60 C96 70, 132 74, 164 74 C184 74, 200 72, 210 66
-               C202 76, 176 78, 148 76 C118 74, 88 70, 68 60 Z"
-            fill="url(#belly)"/>
-
-      <!-- NECK -->
-      <path d="M196 30 C210 24, 224 24, 234 30 C240 36, 236 46, 224 50
-               C214 54, 202 52, 196 46 Z"
-            fill="url(#fur)"/>
-
-      <!-- HEAD (small, rounded — cheetah trait) -->
-      <path d="M226 28 C238 20, 254 20, 262 28 C268 34, 268 44, 260 49
-               C250 54, 236 53, 228 47 Z"
-            fill="url(#fur)"/>
-      <!-- EAR (small, rounded) -->
-      <path d="M242 22 C244 15, 248 13, 251 15 C254 18, 252 22, 248 24 Z"
-            fill="url(#furDark)"/>
-      <path d="M245 21 C246 17, 248 16, 250 17 C251 19, 249 21, 247 22 Z"
-            fill="#0b1220" opacity="0.8"/>
-      <!-- MUZZLE -->
-      <path d="M256 36 C264 36, 270 40, 270 44 C270 48, 264 50, 256 48 Z"
-            fill="#fef3c7"/>
-      <!-- NOSE -->
-      <ellipse cx="269" cy="42" rx="2.4" ry="2" fill="#0b1220"/>
-      <!-- EYE -->
-      <circle cx="252" cy="34" r="2.8" fill="#0b1220"/>
-      <circle cx="252.8" cy="33.2" r="0.9" fill="#22d3ee"/>
-      <!-- TEAR MARK (classic cheetah black line) -->
-      <path d="M253 36 C251 42, 250 48, 249 54"
-            stroke="#0b1220" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-
-      <!-- BODY SPOTS -->
-      <g fill="#0b1220" opacity="0.9">
-        <use href="#spots" transform="translate(20 18)"/>
-        <use href="#spots" transform="translate(20 18) scale(0.9) translate(190 10)"/>
+      <!-- Front leg B (far side, darker) -->
+      <g>
+        <path d="M190 138 C194 152, 198 164, 204 176" stroke="#888" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M204 176 C208 182, 214 184, 220 183" stroke="#888" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate"
+          values="-28 190 138; 34 190 138; -28 190 138" dur="0.38s" repeatCount="indefinite"/>
       </g>
 
-      <!-- CODER EMBLEM — glowing </> hologram on the flank -->
-      <g transform="translate(118 42)" filter="url(#neon)">
-        <text x="0" y="0" text-anchor="middle"
-              font-family="'Fira Code', 'Courier New', monospace"
-              font-size="15" font-weight="700"
-              fill="#22d3ee" opacity="0.95">&lt;/&gt;</text>
-        <text x="0" y="0" text-anchor="middle"
-              font-family="'Fira Code', 'Courier New', monospace"
-              font-size="15" font-weight="700"
-              fill="none" stroke="#38bdf8" stroke-width="0.6" opacity="0.8">&lt;/&gt;</text>
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="1.2s" repeatCount="indefinite"/>
+      <!-- Hind leg A (near side) -->
+      <g>
+        <path d="M82 136 C76 154, 66 168, 54 180" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+        <path d="M54 180 C48 186, 42 188, 36 188" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate"
+          values="-30 82 136; 34 82 136; -30 82 136" dur="0.38s" repeatCount="indefinite"/>
       </g>
 
-      <!-- CIRCUIT VEINS (cyber detail) -->
-      <g stroke="#22d3ee" stroke-width="0.9" fill="none" opacity="0.65">
-        <path d="M74 34 L88 34 L94 28 L108 28"/>
-        <path d="M142 50 L156 50 L162 44 L178 44"/>
-        <path d="M96 56 L96 48 L104 44"/>
-        <circle cx="94" cy="28" r="1.6" fill="#22d3ee"/>
-        <circle cx="162" cy="44" r="1.6" fill="#22d3ee"/>
-        <circle cx="104" cy="44" r="1.6" fill="#22d3ee"/>
-        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="1.4s" repeatCount="indefinite"/>
+      <!-- Hind leg B (far side, darker) -->
+      <g>
+        <path d="M98 138 C96 154, 94 168, 96 182" stroke="#888" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+        <path d="M96 182 C100 188, 106 190, 112 189" stroke="#888" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate"
+          values="32 98 138; -28 98 138; 32 98 138" dur="0.38s" repeatCount="indefinite"/>
       </g>
-    </g>
-
-    <!-- ===== FRONT LEG (foreground, near camera) ===== -->
-    <g id="frontLegA">
-      <!-- upper -->
-      <path d="M196 56 C200 70, 200 84, 196 96" stroke="url(#fur)" stroke-width="11" fill="none" stroke-linecap="round"/>
-      <!-- forearm -->
-      <path d="M196 96 C192 110, 186 122, 178 132" stroke="url(#furDark)" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <!-- paw -->
-      <path d="M178 132 C174 138, 168 140, 162 140" stroke="#7c2d12" stroke-width="6" fill="none" stroke-linecap="round"/>
-    </g>
-
-    <!-- ===== FRONT LEG (background, far camera) ===== -->
-    <g id="frontLegB">
-      <path d="M212 58 C218 70, 220 84, 218 96" stroke="url(#furDark)" stroke-width="9.5" fill="none" stroke-linecap="round"/>
-      <path d="M218 96 C222 108, 226 120, 232 130" stroke="#92400e" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M232 130 C238 136, 244 138, 250 137" stroke="#7c2d12" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-    </g>
-
-    <!-- ===== HIND LEG (foreground) ===== -->
-    <g id="hindLegA">
-      <!-- thigh -->
-      <path d="M34 54 C28 72, 20 88, 8 100" stroke="url(#fur)" stroke-width="12" fill="none" stroke-linecap="round"/>
-      <!-- shank -->
-      <path d="M8 100 C2 112, -2 124, -2 136" stroke="url(#furDark)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
-      <!-- paw -->
-      <path d="M-2 136 C-4 142, -8 146, -14 146" stroke="#7c2d12" stroke-width="6" fill="none" stroke-linecap="round"/>
-    </g>
-
-    <!-- ===== HIND LEG (background) ===== -->
-    <g id="hindLegB">
-      <path d="M54 58 C52 74, 48 90, 42 102" stroke="url(#furDark)" stroke-width="10.5" fill="none" stroke-linecap="round"/>
-      <path d="M42 102 C40 114, 40 126, 44 136" stroke="#92400e" stroke-width="7.5" fill="none" stroke-linecap="round"/>
-      <path d="M44 136 C48 142, 54 144, 60 143" stroke="#7c2d12" stroke-width="5.5" fill="none" stroke-linecap="round"/>
     </g>
   </defs>
 
-  <!-- ================= BACKGROUND ================= -->
-  <rect width="1200" height="360" fill="url(#sky)"/>
-  <rect y="170" width="1200" height="190" fill="url(#horizonGlow)"/>
+  <!-- Pure black background -->
+  <rect width="1000" height="320" fill="#000"/>
 
-  <!-- Binary rain (coder atmosphere, slow drift) -->
-  <g font-family="'Fira Code', monospace" font-size="11" fill="#38bdf8" opacity="0.22">
-    <text x="60" y="40">01001</text>
-    <text x="180" y="60">1101</text>
-    <text x="320" y="34">10110</text>
-    <text x="470" y="58">0110</text>
-    <text x="600" y="38">10011</text>
-    <text x="740" y="62">110</text>
-    <text x="880" y="34">10101</text>
-    <text x="1020" y="56">0111</text>
-    <text x="1120" y="42">101</text>
-    <animate attributeName="opacity" values="0.1;0.3;0.1" dur="4s" repeatCount="indefinite"/>
-  </g>
-
-  <!-- Twinkling stars -->
-  <g fill="#e0f2fe">
-    <circle cx="120" cy="50" r="1.2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/></circle>
-    <circle cx="260" cy="30" r="1"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="3.1s" repeatCount="indefinite"/></circle>
-    <circle cx="420" cy="52" r="1.4"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.7s" repeatCount="indefinite"/></circle>
-    <circle cx="600" cy="36" r="1"><animate attributeName="opacity" values="1;0.3;1" dur="3.4s" repeatCount="indefinite"/></circle>
-    <circle cx="760" cy="56" r="1.2"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.1s" repeatCount="indefinite"/></circle>
-    <circle cx="920" cy="44" r="1"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="2.9s" repeatCount="indefinite"/></circle>
-    <circle cx="1080" cy="64" r="1.2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.6s" repeatCount="indefinite"/></circle>
-  </g>
-
-  <!-- Neon sun / moon -->
-  <circle cx="960" cy="96" r="90" fill="url(#sunGlow)"/>
-  <circle cx="960" cy="96" r="44" fill="url(#sun)"/>
-  <circle cx="960" cy="96" r="44" fill="none" stroke="#e0f2fe" stroke-width="1" opacity="0.6"/>
-
-  <!-- Far hills (slow parallax) -->
-  <g opacity="0.5">
-    <path d="M0 250 Q150 200 300 238 T600 232 T900 244 T1200 226 L1200 300 L0 300 Z" fill="#0b1e3a">
-      <animateTransform attributeName="transform" type="translate" values="0 0;-200 0;0 0" dur="18s" repeatCount="indefinite"/>
-    </path>
-  </g>
-
-  <!-- Mid hills (medium parallax) -->
-  <g opacity="0.8">
-    <path d="M0 268 Q180 226 360 260 T720 256 T1080 270 T1440 260 L1440 320 L0 320 Z" fill="#0a1626">
-      <animateTransform attributeName="transform" type="translate" values="0 0;-320 0;0 0" dur="10s" repeatCount="indefinite"/>
-    </path>
-  </g>
-
-  <!-- Ground plane -->
-  <rect y="300" width="1200" height="60" fill="url(#ground)"/>
-
-  <!-- HUD horizon grid (coder vibe) -->
-  <g stroke="#22d3ee" stroke-width="0.6" opacity="0.28">
-    <line x1="0" y1="300" x2="1200" y2="300"/>
-    <line x1="0" y1="312" x2="1200" y2="312"/>
-    <line x1="0" y1="326" x2="1200" y2="326"/>
-    <line x1="0" y1="342" x2="1200" y2="342"/>
-    <line x1="0" y1="300" x2="1200" y2="300" stroke="#38bdf8" stroke-width="1.2"/>
-  </g>
-
-  <!-- ================= SPEED STREAKS ================= -->
-  <g stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" opacity="0.6">
-    <line x1="1200" y1="140" x2="1080" y2="140">
-      <animate attributeName="x1" values="1200;900;1200" dur="0.85s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="1080;780;1080" dur="0.85s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.8;0" dur="0.85s" repeatCount="indefinite"/>
-    </line>
-    <line x1="1200" y1="178" x2="1060" y2="178">
-      <animate attributeName="x1" values="1200;860;1200" dur="1.05s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="1060;720;1060" dur="1.05s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0" dur="1.05s" repeatCount="indefinite"/>
-    </line>
-    <line x1="1200" y1="220" x2="1090" y2="220">
-      <animate attributeName="x1" values="1200;930;1200" dur="0.75s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="1090;820;1090" dur="0.75s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.75;0" dur="0.75s" repeatCount="indefinite"/>
-    </line>
-    <line x1="1200" y1="262" x2="1130" y2="262">
-      <animate attributeName="x1" values="1200;1000;1200" dur="1.25s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="1130;930;1130" dur="1.25s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.6;0" dur="1.25s" repeatCount="indefinite"/>
-    </line>
-  </g>
-
-  <!-- ================= MOTION TRAIL ================= -->
-  <path d="M20 200 Q300 178 560 200 Q340 232 20 224 Z"
-        fill="url(#trail)" filter="url(#blurMotion)" opacity="0.7">
-    <animate attributeName="opacity" values="0.4;0.9;0.4" dur="0.6s" repeatCount="indefinite"/>
-  </path>
-
-  <!-- ================= DUST BURSTS ================= -->
-  <g fill="#94a3b8">
-    <circle cx="140" cy="300" r="8" opacity="0.5">
-      <animate attributeName="cx" values="180;60;180" dur="0.9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.55;0;0.55" dur="0.9s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;11;5" dur="0.9s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="200" cy="304" r="6" opacity="0.45">
-      <animate attributeName="cx" values="240;110;240" dur="1.1s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.45;0;0.45" dur="1.1s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="4;8;4" dur="1.1s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="270" cy="302" r="7" opacity="0.5">
-      <animate attributeName="cx" values="300;160;300" dur="1s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0;0.5" dur="1s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;9;5" dur="1s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
-  <!-- =========================================================
-       THE CHEETAH — full gallop cycle
-       Outer: sprint across the scene
-       Inner: vertical bob + spine flex (scale X stretch)
-       Legs: independent phase rotation for real gallop
-       ========================================================= -->
+  <!-- Scrolling starfield (slowest) -->
   <g>
+    <rect x="0" y="0" width="2000" height="120" fill="url(#stars)"/>
     <animateTransform attributeName="transform" type="translate"
-      values="-380 0; 1240 0; -380 0" dur="4.2s" repeatCount="indefinite"/>
+      values="0 0; -200 0; 0 0" dur="12s" repeatCount="indefinite"/>
+  </g>
 
-    <g transform="translate(0 128)">
-      <!-- Body bob -->
-      <animateTransform attributeName="transform" type="translate"
-        values="0 128; 0 118; 0 128; 0 122; 0 128"
-        dur="0.42s" repeatCount="indefinite" additive="sum"/>
+  <!-- Distant mountains (medium speed) -->
+  <g>
+    <use href="#farMountain" x="0" y="0"/>
+    <use href="#farMountain" x="1000" y="0"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; -1000 0; 0 0" dur="18s" repeatCount="indefinite"/>
+  </g>
 
-      <!-- Spine stretch: real cheetah flexes between gathered & extended -->
-      <g>
-        <animateTransform attributeName="transform" type="scale"
-          values="1 1; 1.06 0.95; 1 1; 0.97 1.04; 1 1"
-          dur="0.42s" repeatCount="indefinite" additive="sum"/>
+  <!-- Near mountains (faster) -->
+  <g>
+    <use href="#nearMountain" x="0" y="0"/>
+    <use href="#nearMountain" x="1000" y="0"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; -1000 0; 0 0" dur="7s" repeatCount="indefinite"/>
+  </g>
 
-        <!-- FAR (background) legs first so they render behind the body -->
-        <g>
-          <animateTransform attributeName="transform" type="rotate"
-            values="-30 218 96; 30 218 96; -30 218 96"
-            dur="0.42s" repeatCount="indefinite"/>
-          <use href="#frontLegB"/>
-        </g>
-        <g>
-          <animateTransform attributeName="transform" type="rotate"
-            values="32 44 102; -28 44 102; 32 44 102"
-            dur="0.42s" repeatCount="indefinite"/>
-          <use href="#hindLegB"/>
-        </g>
-
-        <!-- BODY + head + tail + near legs -->
-        <g>
-          <!-- tail sway inside body group -->
-          <use href="#cheetah-body"/>
-
-          <!-- NEAR front leg -->
-          <g>
-            <animateTransform attributeName="transform" type="rotate"
-              values="34 196 96; -32 196 96; 34 196 96"
-              dur="0.42s" repeatCount="indefinite"/>
-            <use href="#frontLegA"/>
-          </g>
-
-          <!-- NEAR hind leg -->
-          <g>
-            <animateTransform attributeName="transform" type="rotate"
-              values="-30 8 100; 34 8 100; -30 8 100"
-              dur="0.42s" repeatCount="indefinite"/>
-            <use href="#hindLegA"/>
-          </g>
-        </g>
-      </g>
+  <!-- Ground: scrolling dot grid (fastest) -->
+  <g>
+    <rect x="0" y="240" width="2000" height="80" fill="#000"/>
+    <!-- Ground grid dots -->
+    <g fill="#fff" opacity="0.25">
+      <circle cx="20" cy="256" r="1.2"/><circle cx="80" cy="256" r="1.2"/><circle cx="140" cy="256" r="1.2"/>
+      <circle cx="200" cy="256" r="1.2"/><circle cx="260" cy="256" r="1.2"/><circle cx="320" cy="256" r="1.2"/>
+      <circle cx="380" cy="256" r="1.2"/><circle cx="440" cy="256" r="1.2"/><circle cx="500" cy="256" r="1.2"/>
+      <circle cx="560" cy="256" r="1.2"/><circle cx="620" cy="256" r="1.2"/><circle cx="680" cy="256" r="1.2"/>
+      <circle cx="740" cy="256" r="1.2"/><circle cx="800" cy="256" r="1.2"/><circle cx="860" cy="256" r="1.2"/>
+      <circle cx="920" cy="256" r="1.2"/><circle cx="980" cy="256" r="1.2"/>
+      <circle cx="50" cy="276" r="1"/><circle cx="110" cy="276" r="1"/><circle cx="170" cy="276" r="1"/>
+      <circle cx="230" cy="276" r="1"/><circle cx="290" cy="276" r="1"/><circle cx="350" cy="276" r="1"/>
+      <circle cx="410" cy="276" r="1"/><circle cx="470" cy="276" r="1"/><circle cx="530" cy="276" r="1"/>
+      <circle cx="590" cy="276" r="1"/><circle cx="650" cy="276" r="1"/><circle cx="710" cy="276" r="1"/>
+      <circle cx="770" cy="276" r="1"/><circle cx="830" cy="276" r="1"/><circle cx="890" cy="276" r="1"/>
+      <circle cx="950" cy="276" r="1"/>
+      <circle cx="30" cy="296" r="0.9"/><circle cx="90" cy="296" r="0.9"/><circle cx="150" cy="296" r="0.9"/>
+      <circle cx="210" cy="296" r="0.9"/><circle cx="270" cy="296" r="0.9"/><circle cx="330" cy="296" r="0.9"/>
+      <circle cx="390" cy="296" r="0.9"/><circle cx="450" cy="296" r="0.9"/><circle cx="510" cy="296" r="0.9"/>
+      <circle cx="570" cy="296" r="0.9"/><circle cx="630" cy="296" r="0.9"/><circle cx="690" cy="296" r="0.9"/>
+      <circle cx="750" cy="296" r="0.9"/><circle cx="810" cy="296" r="0.9"/><circle cx="870" cy="296" r="0.9"/>
+      <circle cx="930" cy="296" r="0.9"/><circle cx="990" cy="296" r="0.9"/>
     </g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; -1000 0; 0 0" dur="1.8s" repeatCount="indefinite"/>
   </g>
 
-  <!-- ================= FOREGROUND GRASS (fast parallax) ================= -->
-  <g stroke="#0e2a4a" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
-    <path d="M0 336 L8 320 L16 336 M60 338 L68 322 L76 338 M130 337 L138 321 L146 337
-             M210 338 L218 323 L226 338 M290 337 L298 321 L306 337 M370 338 L378 322 L386 338
-             M450 337 L458 321 L466 337 M530 338 L538 323 L546 338 M610 337 L618 321 L626 337
-             M690 338 L698 322 L706 338 M770 337 L778 321 L786 337 M850 338 L858 323 L866 338
-             M930 337 L938 321 L946 337 M1010 338 L1018 322 L1026 338 M1090 337 L1098 321 L1106 337
-             M1160 338 L1168 323 L1176 338">
-      <animate attributeName="d"
-        values="M0 336 L8 320 L16 336 M60 338 L68 322 L76 338 M130 337 L138 321 L146 337
-                M210 338 L218 323 L226 338 M290 337 L298 321 L306 337 M370 338 L378 322 L386 338
-                M450 337 L458 321 L466 337 M530 338 L538 323 L546 338 M610 337 L618 321 L626 337
-                M690 338 L698 322 L706 338 M770 337 L778 321 L786 337 M850 338 L858 323 L866 338
-                M930 337 L938 321 L946 337 M1010 338 L1018 322 L1026 338 M1090 337 L1098 321 L1106 337
-                M1160 338 L1168 323 L1176 338;
-                M-70 336 L-62 320 L-54 336 M-10 338 L-2 322 L6 338 M60 337 L68 321 L76 337
-                M140 338 L148 323 L156 338 M220 337 L228 321 L236 337 M300 338 L308 322 L316 338
-                M380 337 L388 321 L396 337 M460 338 L468 323 L476 338 M540 337 L548 321 L556 337
-                M620 338 L628 322 L636 338 M700 337 L708 321 L716 337 M780 338 L788 323 L796 338
-                M860 337 L868 321 L876 337 M940 338 L948 322 L956 338 M1020 337 L1028 321 L1036 337
-                M1090 338 L1098 323 L1106 338;
-                M0 336 L8 320 L16 336 M60 338 L68 322 L76 338 M130 337 L138 321 L146 337
-                M210 338 L218 323 L226 338 M290 337 L298 321 L306 337 M370 338 L378 322 L386 338
-                M450 337 L458 321 L466 337 M530 338 L538 323 L546 338 M610 337 L618 321 L626 337
-                M690 338 L698 322 L706 338 M770 337 L778 321 L786 337 M850 338 L858 323 L866 338
-                M930 337 L938 321 L946 337 M1010 338 L1018 322 L1026 338 M1090 337 L1098 321 L1106 337
-                M1160 338 L1168 323 L1176 338"
-        dur="1s" repeatCount="indefinite"/>
-    </path>
+  <!-- Cheetah: fixed at center, only bobbing + leg animation -->
+  <g transform="translate(350 90)">
+    <!-- Body vertical bob (running rhythm) -->
+    <animateTransform attributeName="transform" type="translate"
+      values="350 90; 350 86; 350 90; 350 88; 350 90"
+      dur="0.38s" repeatCount="indefinite" additive="sum"/>
+    <use href="#cheetah"/>
   </g>
 
-  <!-- ================= HUD TERMINAL CAPTION ================= -->
-  <g font-family="'Fira Code', 'Courier New', monospace">
-    <rect x="380" y="14" width="440" height="28" rx="6" fill="#020617" opacity="0.55"
-          stroke="#22d3ee" stroke-width="0.8"/>
-    <text x="600" y="33" text-anchor="middle" fill="#e0f2fe" font-size="14" letter-spacing="3">
-      &gt; RUNNING • CODING • BUILDING_
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" repeatCount="indefinite"/>
-    </text>
-    <rect x="380" y="46" width="440" height="2" fill="url(#hudBar)">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.6s" repeatCount="indefinite"/>
-    </rect>
+  <!-- Speed lines (horizontal passing lines, reinforcing forward motion) -->
+  <g stroke="#fff" stroke-width="1" opacity="0.35">
+    <line x1="1000" y1="150" x2="880" y2="150">
+      <animate attributeName="x1" values="1000;700;1000" dur="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="880;580;880" dur="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.5;0" dur="0.6s" repeatCount="indefinite"/>
+    </line>
+    <line x1="1000" y1="190" x2="920" y2="190">
+      <animate attributeName="x1" values="1000;760;1000" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="920;680;920" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.4;0" dur="0.8s" repeatCount="indefinite"/>
+    </line>
+    <line x1="1000" y1="220" x2="860" y2="220">
+      <animate attributeName="x1" values="1000;680;1000" dur="0.7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="860;540;860" dur="0.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.45;0" dur="0.7s" repeatCount="indefinite"/>
+    </line>
   </g>
 </svg>
