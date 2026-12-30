@@ -1,186 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" height="100%" role="img" aria-label="Dot and star cheetah running in place with scrolling background">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="100%" height="100%" role="img" aria-label="Developer particle terminal animation">
   <defs>
-    <!-- Starfield pattern (repeating) -->
-    <pattern id="stars" x="0" y="0" width="200" height="120" patternUnits="userSpaceOnUse">
-      <circle cx="20" cy="18" r="1.2" fill="#fff" opacity="0.9"/>
-      <circle cx="70" cy="8" r="0.8" fill="#fff" opacity="0.6"/>
-      <circle cx="120" cy="30" r="1" fill="#fff" opacity="0.8"/>
-      <circle cx="160" cy="14" r="0.7" fill="#fff" opacity="0.5"/>
-      <circle cx="40" cy="50" r="0.9" fill="#fff" opacity="0.7"/>
-      <circle cx="100" cy="62" r="1.1" fill="#fff" opacity="0.85"/>
-      <circle cx="150" cy="48" r="0.8" fill="#fff" opacity="0.6"/>
-      <circle cx="180" cy="70" r="1" fill="#fff" opacity="0.75"/>
-      <circle cx="10" cy="82" r="0.7" fill="#fff" opacity="0.5"/>
-      <circle cx="58" cy="95" r="1" fill="#fff" opacity="0.8"/>
-      <circle cx="128" cy="88" r="0.8" fill="#fff" opacity="0.6"/>
-      <circle cx="190" cy="100" r="0.9" fill="#fff" opacity="0.7"/>
-    </pattern>
+    <!-- 终端渐变 -->
+    <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f1a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="termBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
 
-    <!-- Distant mountain silhouette (black + sparse star points) -->
-    <g id="farMountain">
-      <path d="M0 180 Q80 140 160 172 T320 166 T480 176 T640 168 T800 178 T960 164 L1000 164 L1000 220 L0 220 Z" fill="#0a0a0a"/>
-      <circle cx="40" cy="158" r="1" fill="#fff" opacity="0.4"/>
-      <circle cx="140" cy="150" r="0.7" fill="#fff" opacity="0.3"/>
-      <circle cx="260" cy="160" r="0.9" fill="#fff" opacity="0.35"/>
-      <circle cx="400" cy="154" r="0.8" fill="#fff" opacity="0.3"/>
-      <circle cx="540" cy="162" r="1" fill="#fff" opacity="0.4"/>
-      <circle cx="680" cy="156" r="0.7" fill="#fff" opacity="0.3"/>
-      <circle cx="820" cy="164" r="0.9" fill="#fff" opacity="0.35"/>
-    </g>
+    <!-- 粒子颜色 -->
+    <radialGradient id="pCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pWhite" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+    </radialGradient>
 
-    <!-- Near mountain silhouette (darker, faster) -->
-    <g id="nearMountain">
-      <path d="M0 210 Q120 180 240 204 T480 198 T720 208 T960 196 L1000 196 L1000 240 L0 240 Z" fill="#050505"/>
-    </g>
+    <!-- 扫描线滤镜 -->
+    <filter id="scanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
 
-    <!-- Cheetah body: dots (spots) + star points (eyes) + lines (limbs) -->
-    <g id="cheetah">
-      <!-- Tail: thin line + terminal dot -->
-      <path d="M62 128 C44 122, 26 108, 14 90" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>
-      <circle cx="14" cy="90" r="2.8" fill="#fff"/>
+    <!-- 故障偏移 -->
+    <filter id="glitch" x="-5%" y="-5%" width="110%" height="110%">
+      <feOffset dx="1.5" dy="0" in="SourceGraphic" result="r"/>
+      <feOffset dx="-1.5" dy="0" in="SourceGraphic" result="b"/>
+      <feColorMatrix in="r" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rr"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bb"/>
+      <feMerge>
+        <feMergeNode in="rr"/>
+        <feMergeNode in="bb"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
 
-      <!-- Torso: elongated outline made of dots -->
-      <ellipse cx="130" cy="118" rx="68" ry="26" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.85"/>
-      <!-- Torso interior spots (dots) -->
-      <g fill="#fff" opacity="0.9">
-        <circle cx="86" cy="108" r="2.2"/>
-        <circle cx="104" cy="100" r="1.9"/>
-        <circle cx="122" cy="98" r="2.4"/>
-        <circle cx="140" cy="100" r="2"/>
-        <circle cx="158" cy="104" r="2.3"/>
-        <circle cx="176" cy="110" r="1.9"/>
-        <circle cx="96" cy="122" r="2"/>
-        <circle cx="116" cy="128" r="2.3"/>
-        <circle cx="136" cy="130" r="2"/>
-        <circle cx="156" cy="126" r="2.2"/>
-        <circle cx="174" cy="120" r="1.8"/>
-        <circle cx="108" cy="114" r="1.6"/>
-        <circle cx="148" cy="116" r="1.7"/>
-      </g>
+    <!-- 粒子模板（不同大小） -->
+    <circle id="pt" r="1.8"/>
+    <circle id="ptS" r="1.1"/>
+    <circle id="ptL" r="2.6"/>
 
-      <!-- Head: circle outline + eye star point + tear line -->
-      <circle cx="204" cy="104" r="16" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.9"/>
-      <!-- Eye: bright star point -->
-      <circle cx="212" cy="100" r="2.6" fill="#fff"/>
-      <circle cx="212" cy="100" r="4.5" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.5"/>
-      <!-- Tear mark: short black line -->
-      <path d="M208 104 L204 114" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
-      <!-- Nose dot -->
-      <circle cx="218" cy="108" r="1.8" fill="#fff"/>
-
-      <!-- Front leg A (near side) -->
-      <g>
-        <path d="M176 136 C174 152, 168 164, 160 174" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M160 174 C156 180, 150 182, 144 182" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <animateTransform attributeName="transform" type="rotate"
-          values="32 176 136; -30 176 136; 32 176 136" dur="0.38s" repeatCount="indefinite"/>
-      </g>
-
-      <!-- Front leg B (far side, darker) -->
-      <g>
-        <path d="M190 138 C194 152, 198 164, 204 176" stroke="#888" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M204 176 C208 182, 214 184, 220 183" stroke="#888" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-        <animateTransform attributeName="transform" type="rotate"
-          values="-28 190 138; 34 190 138; -28 190 138" dur="0.38s" repeatCount="indefinite"/>
-      </g>
-
-      <!-- Hind leg A (near side) -->
-      <g>
-        <path d="M82 136 C76 154, 66 168, 54 180" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-        <path d="M54 180 C48 186, 42 188, 36 188" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <animateTransform attributeName="transform" type="rotate"
-          values="-30 82 136; 34 82 136; -30 82 136" dur="0.38s" repeatCount="indefinite"/>
-      </g>
-
-      <!-- Hind leg B (far side, darker) -->
-      <g>
-        <path d="M98 138 C96 154, 94 168, 96 182" stroke="#888" stroke-width="3.8" fill="none" stroke-linecap="round"/>
-        <path d="M96 182 C100 188, 106 190, 112 189" stroke="#888" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-        <animateTransform attributeName="transform" type="rotate"
-          values="32 98 138; -28 98 138; 32 98 138" dur="0.38s" repeatCount="indefinite"/>
-      </g>
+    <!-- 字符雨列 -->
+    <g id="rainCol">
+      <text x="0" y="0" font-family="'Fira Code',monospace" font-size="11" fill="#22d3ee" opacity="0.55">01</text>
+      <text x="0" y="18" font-family="'Fira Code',monospace" font-size="11" fill="#38bdf8" opacity="0.45">10</text>
+      <text x="0" y="36" font-family="'Fira Code',monospace" font-size="11" fill="#22d3ee" opacity="0.35">11</text>
+      <text x="0" y="54" font-family="'Fira Code',monospace" font-size="11" fill="#3b82f6" opacity="0.25">00</text>
     </g>
   </defs>
 
-  <!-- Pure black background -->
-  <rect width="1000" height="320" fill="#000"/>
+  <!-- ===== 终端窗口背景 ===== -->
+  <rect width="1000" height="420" rx="10" fill="url(#termBg)" stroke="#1e293b" stroke-width="1"/>
 
-  <!-- Scrolling starfield (slowest) -->
-  <g>
-    <rect x="0" y="0" width="2000" height="120" fill="url(#stars)"/>
-    <animateTransform attributeName="transform" type="translate"
-      values="0 0; -200 0; 0 0" dur="12s" repeatCount="indefinite"/>
+  <!-- ===== 终端标题栏 ===== -->
+  <rect x="0" y="0" width="1000" height="34" rx="10" fill="url(#termBar)"/>
+  <rect x="0" y="24" width="1000" height="10" fill="url(#termBar)"/>
+  <!-- 窗口按钮 -->
+  <circle cx="20" cy="17" r="5" fill="#ef4444" opacity="0.8"/>
+  <circle cx="38" cy="17" r="5" fill="#eab308" opacity="0.8"/>
+  <circle cx="56" cy="17" r="5" fill="#22c55e" opacity="0.8"/>
+  <text x="500" y="21" text-anchor="middle" font-family="'Fira Code',monospace" font-size="11" fill="#94a3b8" opacity="0.8">ritik@dev:~/ritual — particle.exe</text>
+
+  <!-- ===== 背景字符雨（3 层，不同速度） ===== -->
+  <g opacity="0.35">
+    <use href="#rainCol" x="80" y="60"/>
+    <use href="#rainCol" x="160" y="90"/>
+    <use href="#rainCol" x="260" y="50"/>
+    <use href="#rainCol" x="360" y="110"/>
+    <use href="#rainCol" x="460" y="70"/>
+    <use href="#rainCol" x="560" y="100"/>
+    <use href="#rainCol" x="660" y="55"/>
+    <use href="#rainCol" x="760" y="85"/>
+    <use href="#rainCol" x="860" y="65"/>
+    <use href="#rainCol" x="940" y="95"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 20;0 0" dur="2.5s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0.25">
+    <use href="#rainCol" x="120" y="140"/>
+    <use href="#rainCol" x="220" y="160"/>
+    <use href="#rainCol" x="320" y="130"/>
+    <use href="#rainCol" x="420" y="170"/>
+    <use href="#rainCol" x="520" y="145"/>
+    <use href="#rainCol" x="620" y="165"/>
+    <use href="#rainCol" x="720" y="135"/>
+    <use href="#rainCol" x="820" y="155"/>
+    <use href="#rainCol" x="900" y="140"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 14;0 0" dur="1.8s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Distant mountains (medium speed) -->
-  <g>
-    <use href="#farMountain" x="0" y="0"/>
-    <use href="#farMountain" x="1000" y="0"/>
-    <animateTransform attributeName="transform" type="translate"
-      values="0 0; -1000 0; 0 0" dur="18s" repeatCount="indefinite"/>
-  </g>
+  <!-- ===== 终端命令行 ===== -->
+  <text x="24" y="66" font-family="'Fira Code',monospace" font-size="13" fill="#22d3ee">
+    <tspan fill="#64748b">$</tspan> <tspan fill="#e0f2fe">./run</tspan> <tspan fill="#38bdf8">--mode=build</tspan>
+  </text>
+  <text x="24" y="88" font-family="'Fira Code',monospace" font-size="11" fill="#64748b" opacity="0.7">
+    compiling ideas... linking curiosity... deploying
+    <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.5s" repeatCount="indefinite"/>
+  </text>
 
-  <!-- Near mountains (faster) -->
-  <g>
-    <use href="#nearMountain" x="0" y="0"/>
-    <use href="#nearMountain" x="1000" y="0"/>
-    <animateTransform attributeName="transform" type="translate"
-      values="0 0; -1000 0; 0 0" dur="7s" repeatCount="indefinite"/>
-  </g>
+  <!-- ===== 粒子群（核心视觉） ===== -->
+  <!-- 粒子从混沌聚合成括号形态，再散开 -->
+  <g transform="translate(500 210)">
+    <!-- 轨道 1（内圈） -->
+    <ellipse cx="0" cy="0" rx="120" ry="42" fill="none" stroke="#22d3ee" stroke-width="0.6" opacity="0.35" stroke-dasharray="4 6">
+      <animateTransform attributeName="transform" type="rotate" values="0;360;0" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- 轨道 2（中圈） -->
+    <ellipse cx="0" cy="0" rx="180" ry="58" fill="none" stroke="#3b82f6" stroke-width="0.5" opacity="0.25" stroke-dasharray="3 8">
+      <animateTransform attributeName="transform" type="rotate" values="0;-360;0" dur="26s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- 轨道 3（外圈） -->
+    <ellipse cx="0" cy="0" rx="240" ry="72" fill="none" stroke="#22d3ee" stroke-width="0.4" opacity="0.2" stroke-dasharray="2 10">
+      <animateTransform attributeName="transform" type="rotate" values="0;360;0" dur="36s" repeatCount="indefinite"/>
+    </ellipse>
 
-  <!-- Ground: scrolling dot grid (fastest) -->
-  <g>
-    <rect x="0" y="240" width="2000" height="80" fill="#000"/>
-    <!-- Ground grid dots -->
-    <g fill="#fff" opacity="0.25">
-      <circle cx="20" cy="256" r="1.2"/><circle cx="80" cy="256" r="1.2"/><circle cx="140" cy="256" r="1.2"/>
-      <circle cx="200" cy="256" r="1.2"/><circle cx="260" cy="256" r="1.2"/><circle cx="320" cy="256" r="1.2"/>
-      <circle cx="380" cy="256" r="1.2"/><circle cx="440" cy="256" r="1.2"/><circle cx="500" cy="256" r="1.2"/>
-      <circle cx="560" cy="256" r="1.2"/><circle cx="620" cy="256" r="1.2"/><circle cx="680" cy="256" r="1.2"/>
-      <circle cx="740" cy="256" r="1.2"/><circle cx="800" cy="256" r="1.2"/><circle cx="860" cy="256" r="1.2"/>
-      <circle cx="920" cy="256" r="1.2"/><circle cx="980" cy="256" r="1.2"/>
-      <circle cx="50" cy="276" r="1"/><circle cx="110" cy="276" r="1"/><circle cx="170" cy="276" r="1"/>
-      <circle cx="230" cy="276" r="1"/><circle cx="290" cy="276" r="1"/><circle cx="350" cy="276" r="1"/>
-      <circle cx="410" cy="276" r="1"/><circle cx="470" cy="276" r="1"/><circle cx="530" cy="276" r="1"/>
-      <circle cx="590" cy="276" r="1"/><circle cx="650" cy="276" r="1"/><circle cx="710" cy="276" r="1"/>
-      <circle cx="770" cy="276" r="1"/><circle cx="830" cy="276" r="1"/><circle cx="890" cy="276" r="1"/>
-      <circle cx="950" cy="276" r="1"/>
-      <circle cx="30" cy="296" r="0.9"/><circle cx="90" cy="296" r="0.9"/><circle cx="150" cy="296" r="0.9"/>
-      <circle cx="210" cy="296" r="0.9"/><circle cx="270" cy="296" r="0.9"/><circle cx="330" cy="296" r="0.9"/>
-      <circle cx="390" cy="296" r="0.9"/><circle cx="450" cy="296" r="0.9"/><circle cx="510" cy="296" r="0.9"/>
-      <circle cx="570" cy="296" r="0.9"/><circle cx="630" cy="296" r="0.9"/><circle cx="690" cy="296" r="0.9"/>
-      <circle cx="750" cy="296" r="0.9"/><circle cx="810" cy="296" r="0.9"/><circle cx="870" cy="296" r="0.9"/>
-      <circle cx="930" cy="296" r="0.9"/><circle cx="990" cy="296" r="0.9"/>
+    <!-- 轨道卫星节点 -->
+    <circle r="3" fill="#22d3ee" opacity="0.9">
+      <animateMotion dur="18s" repeatCount="indefinite" path="M120,0 A120,42 0 1,1 -120,0 A120,42 0 1,1 120,0"/>
+    </circle>
+    <circle r="2.5" fill="#3b82f6" opacity="0.8">
+      <animateMotion dur="26s" repeatCount="indefinite" path="M0,58 A180,58 0 1,0 0,-58 A180,58 0 1,0 0,58"/>
+    </circle>
+    <circle r="2" fill="#e0f2fe" opacity="0.7">
+      <animateMotion dur="36s" repeatCount="indefinite" path="M240,0 A240,72 0 1,1 -240,0 A240,72 0 1,1 240,0"/>
+    </circle>
+
+    <!-- 粒子聚合体：左括号群 -->
+    <g fill="#22d3ee">
+      <circle cx="-80" cy="-40" r="2.2" opacity="0.9"><animate attributeName="cx" values="-80;-60;-80" dur="2.2s" repeatCount="indefinite"/><animate attributeName="cy" values="-40;-55;-40" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="-70" cy="-20" r="1.8" opacity="0.8"><animate attributeName="cx" values="-70;-45;-70" dur="1.8s" repeatCount="indefinite"/><animate attributeName="cy" values="-20;-35;-20" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="-75" cy="0" r="2" opacity="0.85"><animate attributeName="cx" values="-75;-50;-75" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="0;10;0" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="-70" cy="20" r="1.6" opacity="0.75"><animate attributeName="cx" values="-70;-48;-70" dur="2.4s" repeatCount="indefinite"/><animate attributeName="cy" values="20;35;20" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="-80" cy="40" r="2.1" opacity="0.9"><animate attributeName="cx" values="-80;-58;-80" dur="2.1s" repeatCount="indefinite"/><animate attributeName="cy" values="40;55;40" dur="2.1s" repeatCount="indefinite"/></circle>
     </g>
-    <animateTransform attributeName="transform" type="translate"
-      values="0 0; -1000 0; 0 0" dur="1.8s" repeatCount="indefinite"/>
+
+    <!-- 粒子聚合体：右括号群 -->
+    <g fill="#3b82f6">
+      <circle cx="80" cy="-40" r="2.2" opacity="0.9"><animate attributeName="cx" values="80;60;80" dur="2.2s" repeatCount="indefinite"/><animate attributeName="cy" values="-40;-55;-40" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="70" cy="-20" r="1.8" opacity="0.8"><animate attributeName="cx" values="70;45;70" dur="1.8s" repeatCount="indefinite"/><animate attributeName="cy" values="-20;-35;-20" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="75" cy="0" r="2" opacity="0.85"><animate attributeName="cx" values="75;50;75" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="0;10;0" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="70" cy="20" r="1.6" opacity="0.75"><animate attributeName="cx" values="70;48;70" dur="2.4s" repeatCount="indefinite"/><animate attributeName="cy" values="20;35;20" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="80" cy="40" r="2.1" opacity="0.9"><animate attributeName="cx" values="80;58;80" dur="2.1s" repeatCount="indefinite"/><animate attributeName="cy" values="40;55;40" dur="2.1s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- 中心核心：脉冲圆点 -->
+    <circle r="6" fill="url(#pWhite)" opacity="0.9">
+      <animate attributeName="r" values="6;9;6" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="14" fill="none" stroke="#22d3ee" stroke-width="0.8" opacity="0.5">
+      <animate attributeName="r" values="14;22;14" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 环绕散射粒子 -->
+    <g fill="#e0f2fe">
+      <circle r="1.5"><animateMotion dur="4s" repeatCount="indefinite" path="M0,0 L60,-30 L0,0"/><animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/></circle>
+      <circle r="1.2"><animateMotion dur="5s" repeatCount="indefinite" path="M0,0 L-50,40 L0,0"/><animate attributeName="opacity" values="0;0.8;0" dur="5s" repeatCount="indefinite"/></circle>
+      <circle r="1.8"><animateMotion dur="6s" repeatCount="indefinite" path="M0,0 L80,20 L0,0"/><animate attributeName="opacity" values="0;0.9;0" dur="6s" repeatCount="indefinite"/></circle>
+      <circle r="1"><animateMotion dur="3.5s" repeatCount="indefinite" path="M0,0 L-70,-50 L0,0"/><animate attributeName="opacity" values="0;1;0" dur="3.5s" repeatCount="indefinite"/></circle>
+    </g>
   </g>
 
-  <!-- Cheetah: fixed at center, only bobbing + leg animation -->
-  <g transform="translate(350 90)">
-    <!-- Body vertical bob (running rhythm) -->
-    <animateTransform attributeName="transform" type="translate"
-      values="350 90; 350 86; 350 90; 350 88; 350 90"
-      dur="0.38s" repeatCount="indefinite" additive="sum"/>
-    <use href="#cheetah"/>
+  <!-- ===== 故障扫描线 ===== -->
+  <rect x="0" y="0" width="1000" height="3" fill="#22d3ee" opacity="0.6" filter="url(#scanGlow)">
+    <animate attributeName="y" values="34;420;34" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0.15;0.6" dur="4.5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ===== 底部数据流 ===== -->
+  <g font-family="'Fira Code',monospace" font-size="10">
+    <rect x="0" y="378" width="1000" height="42" fill="#0a0f1a" opacity="0.9"/>
+    <line x1="0" y1="378" x2="1000" y2="378" stroke="#1e293b" stroke-width="0.8"/>
+
+    <!-- 数据项 1 -->
+    <text x="24" y="396" fill="#64748b">commits</text>
+    <text x="80" y="396" fill="#22d3ee">1,247</text>
+    <circle cx="140" cy="393" r="2.5" fill="#22c55e">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 数据项 2 -->
+    <text x="180" y="396" fill="#64748b">repos</text>
+    <text x="224" y="396" fill="#38bdf8">23</text>
+
+    <!-- 数据项 3 -->
+    <text x="270" y="396" fill="#64748b">streak</text>
+    <text x="320" y="396" fill="#e0f2fe">47d</text>
+
+    <!-- 数据项 4 -->
+    <text x="380" y="396" fill="#64748b">lang</text>
+    <text x="418" y="396" fill="#22d3ee">Python/JS</text>
+
+    <!-- 数据项 5 -->
+    <text x="520" y="396" fill="#64748b">status</text>
+    <text x="570" y="396" fill="#22c55e">BUILDING
+      <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+    </text>
+
+    <!-- 右侧光标 -->
+    <text x="940" y="396" fill="#22d3ee">
+      <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite">▊</animate>
+    </text>
   </g>
 
-  <!-- Speed lines (horizontal passing lines, reinforcing forward motion) -->
-  <g stroke="#fff" stroke-width="1" opacity="0.35">
-    <line x1="1000" y1="150" x2="880" y2="150">
-      <animate attributeName="x1" values="1000;700;1000" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="880;580;880" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.5;0" dur="0.6s" repeatCount="indefinite"/>
-    </line>
-    <line x1="1000" y1="190" x2="920" y2="190">
-      <animate attributeName="x1" values="1000;760;1000" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="920;680;920" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.4;0" dur="0.8s" repeatCount="indefinite"/>
-    </line>
-    <line x1="1000" y1="220" x2="860" y2="220">
-      <animate attributeName="x1" values="1000;680;1000" dur="0.7s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="860;540;860" dur="0.7s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.45;0" dur="0.7s" repeatCount="indefinite"/>
-    </line>
+  <!-- ===== 标题故障文字（叠加层） ===== -->
+  <g filter="url(#glitch)" opacity="0.9">
+    <text x="500" y="350" text-anchor="middle" font-family="'Fira Code',monospace" font-size="16" letter-spacing="6" fill="#e0f2fe">
+      BUILD · BREAK · REBUILD
+    </text>
+  </g>
+
+  <!-- ===== 角落 HUD 标记 ===== -->
+  <g font-family="'Fira Code',monospace" font-size="9" fill="#64748b" opacity="0.6">
+    <text x="12" y="14">◢ SYS:ACTIVE</text>
+    <text x="900" y="14">v2.4.1 ◣</text>
+    <text x="12" y="414">◢ MEM:OK</text>
+    <text x="920" y="414">LOAD:0.87 ◣</text>
   </g>
 </svg>
